@@ -1,0 +1,26 @@
+try:
+    hour = int(input("Введите текущий час: "))
+except ValueError:
+ print("Ошибка: нужно ввести число (часы от 0 до 23). Перезапусти программу.")
+ exit()
+if hour < 0 or hour > 23:
+    print("Часы должны быть от 0 до 23. Перезапусти программу.")
+    exit()
+try:
+    minute = int(input("Введите текущую минуту: "))
+except ValueError:
+    print("Ошибка: нужно ввести число (минуты от 0 до 59) Перезапусти программу..")
+    exit()
+if minute < 0 or minute > 59:
+    print("Минуты должны быть от 0 до 59. Перезапусти программу.")
+    exit()
+
+combination = (hour * 60) + minute
+
+if combination > 780:
+    print("Обед прошёл, заказывай ужин!")
+elif combination == 780:
+    print("Сейчас обед!")
+else:
+    comb = abs(combination - 780)
+    print(f"До обеда осталось {comb} минут. Держись, бэкендер!")
